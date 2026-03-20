@@ -1,0 +1,173 @@
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --correct: #10b981;
+    --correct-hover: #059669;
+    --wrong: #ef4444;
+    --wrong-hover: #dc2626;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Outfit', 'Kosugi Maru', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#app {
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.screen {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.screen.active {
+    display: flex;
+}
+
+/* Setup Screen */
+#setup-screen h1 { font-size: 2rem; margin-bottom: 20px; color: var(--primary); }
+#setup-screen p { margin-bottom: 30px; color: var(--text-muted); }
+.file-upload-btn {
+    background: var(--primary);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.file-upload-btn:hover { background: var(--primary-hover); }
+.file-upload-btn input[type="file"] { display: none; }
+.note { font-size: 0.8rem; margin-top: 20px !important; color: var(--text-muted); }
+
+/* Quiz Screen */
+header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+.stats .correct { color: var(--correct); margin-right: 15px; }
+.stats .wrong { color: var(--wrong); }
+
+.card-container {
+    width: 100%;
+    height: 300px;
+    perspective: 1000px;
+    margin-bottom: 30px;
+}
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+.card.flipped { transform: rotateY(180deg); }
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.card-back { transform: rotateY(180deg); }
+
+.word { font-size: 4rem; font-weight: 600; margin-bottom: 10px; color: #fff;}
+.furigana { font-size: 1.5rem; color: var(--text-muted); margin-bottom: 5px; }
+.romaji { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 15px; }
+.card-back hr {
+    width: 80%;
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin: 15px 0;
+}
+.meaning { font-size: 1.5rem; color: var(--primary); font-weight: 600; }
+
+.controls {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+.eval-controls {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    animation: fadeIn 0.3s forwards;
+}
+.hidden { display: none !important; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+button {
+    flex: 1;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    background: var(--card-bg);
+    color: var(--text-main);
+}
+button:hover { filter: brightness(1.2); }
+button:active { transform: scale(0.96); }
+
+button.primary { background: var(--primary); color: white; }
+button.primary:hover { background: var(--primary-hover); }
+
+.correct-btn { background: var(--correct); color: white; }
+.correct-btn:hover { background: var(--correct-hover); }
+.wrong-btn { background: var(--wrong); color: white; }
+.wrong-btn:hover { background: var(--wrong-hover); }
+
+/* Result Screen */
+.final-stats {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    margin: 20px 0 30px;
+    text-align: left;
+    font-size: 1.2rem;
+    line-height: 2;
+}
+.final-stats .correct { color: var(--correct); font-weight: bold;}
+.final-stats .wrong { color: var(--wrong); font-weight: bold;}

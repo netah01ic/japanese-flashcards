@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本語 Flashcards</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Setup Screen -->
+        <div id="setup-screen" class="screen active">
+            <h1>日本語 Flashcards</h1>
+            <p>準備好測驗了嗎？將直接載入 <code>jlpt-n5-complete-vocabulary.csv</code></p>
+            <button id="btn-start" class="file-upload-btn">開始測驗</button>
+            <p class="note">注意：如果直接雙擊開啟 index.html，瀏覽器可能會阻擋讀取同目錄檔案。建議使用 VS Code Live Server 開啟。</p>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <header>
+                <div class="progress" id="progress-text">進度：0 / 0</div>
+                <div class="stats">
+                    <span class="correct">✔ <span id="stat-correct">0</span></span>
+                    <span class="wrong">✖ <span id="stat-wrong">0</span></span>
+                </div>
+            </header>
+
+            <div class="card-container" id="card-container">
+                <div class="card" id="flashcard">
+                    <!-- Front -->
+                    <div class="card-face card-front">
+                        <div class="word" id="word-kanji">--</div>
+                    </div>
+                    <!-- Back -->
+                    <div class="card-face card-back">
+                        <div class="furigana" id="word-furigana">--</div>
+                        <div class="word" id="word-kanji-back">--</div>
+                        <div class="romaji" id="word-romaji">--</div>
+                        <hr>
+                        <div class="meaning" id="word-meaning">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="btn-speak" class="action-btn" title="播放發音">🔊 發音</button>
+                <button id="btn-flip" class="action-btn primary">🔄 翻卡</button>
+            </div>
+
+            <div class="eval-controls hidden" id="eval-controls">
+                <button id="btn-wrong" class="eval-btn wrong-btn">✖ 答錯</button>
+                <button id="btn-correct" class="eval-btn correct-btn">✔ 答對</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <h2>測驗結束！</h2>
+            <div class="final-stats">
+                <p>總題數：<span id="final-total"></span></p>
+                <p>答對：<span id="final-correct" class="correct"></span></p>
+                <p>答錯：<span id="final-wrong" class="wrong"></span></p>
+                <p>答對率：<span id="final-rate"></span>%</p>
+            </div>
+            <button id="btn-restart" class="action-btn primary">重新測驗</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
